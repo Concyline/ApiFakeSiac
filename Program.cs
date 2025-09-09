@@ -34,44 +34,44 @@ app.UseCors("PermitirTudo"); // aplica a política
 app.MapGet("/cliente", (bool cpf) =>
 {
 
-    var INSCRICAO = Generations.GerarIE();
-    var RAZAO_SOCIAL = Generations.GerarRazaoSocial();
-    var FANTASIA = Generations.GerarNomeFantasia();
-    var EMAIL = Generations.GerarEmail();
-    var DDD = Generations.GerarDDD();
-    var TELEFONE = Generations.GerarTelefone();
-    var FAX = Generations.GerarFax();
-    var ENDERECO_FAT = Generations.GerarEndereco();
-    var BAIRRO_FAT = Generations.GerarBairro();
-    var CEP = Generations.GerarCep();
-    var NUMERO = Generations.GerarNumero();
+    var inscricao = Generations.GerarIE();
+    var razao = Generations.GerarRazaoSocial();
+    var fantasia = Generations.GerarNomeFantasia();
+    var email = Generations.GerarEmail();
+    var ddd = Generations.GerarDDD();
+    var telefone = Generations.GerarTelefone();
+    var fax = Generations.GerarFax();
+    var endereco = Generations.GerarEndereco();
+    var bairro = Generations.GerarBairro();
+    var cep = Generations.GerarCep();
+    var numero = Generations.GerarNumero();
 
-    var CGC = "";
+    var cgc = "";
 
     if (cpf)
     {
-        CGC = Generations.GerarCpf(true);
+        cgc = Generations.GerarCpf(true);
     }
     else
     {
-        CGC = Generations.GerarCnpj(true);
+        cgc = Generations.GerarCnpj(true);
     }
 
     var fake = new
     {
-        INSCRICAO,
-        RAZAO_SOCIAL,
-        FANTASIA,
-        EMAIL,
-        DDD,
-        TELEFONE,
-        FAX,
-        ENDERECO_FAT,
-        BAIRRO_FAT,
-        CEP,
-        NUMERO,
-        CGC,
-        OBSERVACAO = "Cliente de teste gerado através da API fake."
+        inscricao,
+        razao,
+        fantasia,
+        email,
+        ddd,
+        telefone,
+        fax,
+        endereco,
+        bairro,
+        cep,
+        numero,
+        cgc,
+        observacao = "Cliente de teste gerado atraves da API fake."
     };
 
     return Results.Ok(fake);
