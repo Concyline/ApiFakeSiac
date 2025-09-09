@@ -1,0 +1,6 @@
+@ApiFakeSiac_HostAddress = http://localhost:5094
+
+GET {{ApiFakeSiac_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
